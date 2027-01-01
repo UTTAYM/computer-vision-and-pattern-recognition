@@ -1,0 +1,52 @@
+{
+  "experiment": "E4_v2_class_conditional_replay",
+  "version": 2,
+  "status": "FROZEN_SELECTION_DESIGN",
+  "original_design_preserved": true,
+  "reason_for_amendment": "Original class-conditional design reproduced the E3 global-hard-negative image set",
+  "selection_rule": "Maximum feasible common eligibility threshold with scarce-class-first unique selection",
+  "training_only_selection": true,
+  "validation_used_for_selection": false,
+  "mining_model": "E1",
+  "mining_model_sha256": "ec7cb3ee60c0d44b019dde8eadb7174d54a98c6742d43f458e5e3e0b022999df",
+  "source_scores_sha256": "3def9bde44f271b70ef497ad9029daa558c4215b4095c566322029a26476d8f8",
+  "original_design_sha256": "8e4d2e8320a8f4fea38426fdb0c1201e06c21b8bd1c92f24ee6165edb81b5460",
+  "seed": 42,
+  "epochs": 50,
+  "image_size": 512,
+  "batch_size": 16,
+  "training_slots": 14122,
+  "base_slots": 12830,
+  "eligible_background_pool": 5166,
+  "replay_budget": 1292,
+  "class_quotas": {
+    "smoke": 646,
+    "fire": 646
+  },
+  "eligibility_threshold": 0.0010605757124722004,
+  "selection_order": [
+    "fire",
+    "smoke"
+  ],
+  "tie_break": [
+    "Descending assigned-class confidence",
+    "Ascending image SHA-256",
+    "Ascending filename"
+  ],
+  "smoke_eligible": 2736,
+  "fire_eligible": 646,
+  "unique_eligible": 2939,
+  "selected_images": 1292,
+  "global_fallback": 0,
+  "other_class_fallback": 0,
+  "changed_images_vs_E3": 334,
+  "jaccard_vs_E3": 0.5891758917589176,
+  "jaccard_vs_E2": 0.1433628318584071,
+  "E3_mean_hardness": 0.08731487252239149,
+  "E4_v2_mean_hardness": 0.08429297841027532,
+  "hardness_retention": 0.9653908432227142,
+  "replay_manifest_sha256": "7aba3e433c33eb7802e202511db4d6015cbf8f4d8090a3d21ffda3dae0eef8aa",
+  "human_audit_status": "NOT_PERFORMED",
+  "training_performed": false,
+  "test_accessed": false
+}

@@ -1,0 +1,77 @@
+{
+  "protocol_version": "validation_extension_v1",
+  "evaluation_scope": "validation_only",
+  "validation_images": 3099,
+  "background_images": 1375,
+  "models": [
+    {
+      "experiment": "E1",
+      "path": "/kaggle/input/datasets/uttampanday11223344/cvpr-e1-final-research-artifacts/E1_COMPLETE_50_EPOCHS/weights/best.pt",
+      "sha256": "ec7cb3ee60c0d44b019dde8eadb7174d54a98c6742d43f458e5e3e0b022999df",
+      "parameters": 2605126,
+      "classes": [
+        "smoke",
+        "fire"
+      ]
+    },
+    {
+      "experiment": "E2",
+      "path": "/kaggle/input/datasets/uttampanday11223344/cvpr-e2-epoch22-artifacts/E2_Through_Epoch_050_FINAL_20261127_190517/weights/best_inference.pt",
+      "sha256": "09664aa14bef34fc365d6ea6154024138bee786d76404a8cae8d9bde9c746065",
+      "parameters": 2605126,
+      "classes": [
+        "smoke",
+        "fire"
+      ]
+    },
+    {
+      "experiment": "E3_R",
+      "path": "/kaggle/input/datasets/uttampanday11223344/cvpr-e3-final-backup-20261212/best.pt",
+      "sha256": "ae7b7452a790a3c51e47f2254fbfc992707fc3005f307ebfee13cd5514cd4524",
+      "parameters": 2605126,
+      "classes": [
+        "smoke",
+        "fire"
+      ]
+    }
+  ],
+  "ultralytics_version": "8.4.201",
+  "image_size": 512,
+  "prediction_confidence_floor": 0.001,
+  "nms_iou": 0.7,
+  "max_det": 300,
+  "batch_size": 16,
+  "device": 0,
+  "half_precision": false,
+  "augment": false,
+  "agnostic_nms": false,
+  "primary_confidence_threshold": 0.25,
+  "confidence_thresholds": [
+    0.1,
+    0.25,
+    0.4,
+    0.5,
+    0.6,
+    0.75
+  ],
+  "object_matching_iou": 0.5,
+  "object_matching": "One-to-one within image and class, greedy descending prediction confidence",
+  "matched_recall_reference": "E1 full-validation object recall at confidence 0.25 and IoU 0.50",
+  "metrics": [
+    "FAR_smoke",
+    "FAR_fire",
+    "FAR_any",
+    "false_positives_per_background_image",
+    "object_precision",
+    "object_recall",
+    "matched_recall_false_alarm_rates"
+  ],
+  "risk_subsets": {
+    "all": 3099,
+    "provisional_low_risk": 1715,
+    "similarity_flagged": 1384
+  },
+  "validation_only_exploratory_analysis": true,
+  "test_evaluation_authorized": false,
+  "training_authorized_in_this_cell": false
+}

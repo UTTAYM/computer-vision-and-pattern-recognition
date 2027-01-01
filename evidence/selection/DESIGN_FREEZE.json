@@ -1,0 +1,124 @@
+{
+  "project": "Class-Conditional Hard-Negative Replay for Fire and Smoke Detection Using YOLO11n",
+  "cell": "23C",
+  "created_utc": "2026-12-09T20:25:39.289428+00:00",
+  "design_status": "FROZEN_PENDING_CLOUD_VERIFICATION",
+  "dataset": "D-Fire",
+  "source_split": "train",
+  "frozen_background_pool": {
+    "filename": "FROZEN_BACKGROUND_POOL_v1.csv",
+    "sha256": "436d9919cde0d7dd73b3f059f05c79f8445b8cfbccc4aa93d8f2875c5fc80bbe",
+    "total_backgrounds": 6458,
+    "retained": 5166,
+    "removed": 1292,
+    "eligible_for_E3_E4": 5166
+  },
+  "mining_model": {
+    "experiment": "E1",
+    "checkpoint_sha256": "ec7cb3ee60c0d44b019dde8eadb7174d54a98c6742d43f458e5e3e0b022999df",
+    "imgsz": 512,
+    "confidence_threshold": 0.001,
+    "nms_iou": 0.7,
+    "max_det": 300,
+    "training_split_only": true
+  },
+  "common_replay_design": {
+    "budget": 1292,
+    "extra_exposures_per_selected_image": 1,
+    "initialization": "yolo11n.pt",
+    "seed": 42,
+    "removed_backgrounds_excluded": true
+  },
+  "E3_global_hard_negative": {
+    "hardness_formula": "h(x) = max(smoke_max_conf, fire_max_conf)",
+    "selection": "Top 1292 global hardness",
+    "tie_break": [
+      "Descending hardness",
+      "Ascending image SHA-256",
+      "Ascending image filename"
+    ],
+    "budget": 1292
+  },
+  "E4_class_conditional_hard_negative": {
+    "class_hardness": {
+      "smoke": "Maximum smoke detection confidence",
+      "fire": "Maximum fire detection confidence"
+    },
+    "eligibility_threshold": 0.05,
+    "allocation": {
+      "smoke": 646,
+      "fire": 646
+    },
+    "dual_class_assignment": "Assign an image to the class with the better within-class percentile rank. If tied, use higher class confidence; if still tied, smoke first.",
+    "fallback_order": [
+      "Primary class ranking",
+      "Other class ranking",
+      "Global hardness ranking",
+      "Seeded random selection, seed 42"
+    ],
+    "fallback_allocation": "Deterministic round-robin across class deficits, smoke then fire.",
+    "tie_break": [
+      "Descending class confidence",
+      "Ascending image SHA-256",
+      "Ascending image filename"
+    ],
+    "unique_selection_required": true
+  },
+  "threshold_justification": {
+    "tau_c": 0.05,
+    "evidence": "At confidence >= 0.05, the training pool has 486 smoke-positive backgrounds and 74 fire-positive backgrounds, with 22 overlapping. These counts are below the balanced 646-per-class quotas. Therefore the predefined other-class and global-hardness fallbacks are necessary.",
+    "threshold_changed_after_diagnostics": false
+  },
+  "human_audit": {
+    "status": "WAIVED_BY_USER_NOT_PERFORMED",
+    "reviewer_A_completed": "0/246",
+    "reviewer_B_completed": "0/246",
+    "exclusions_applied": false,
+    "exclusion_list": [],
+    "interpretation": "The human label-noise audit was waived and not performed. The empty exclusion list means no human-verified exclusions are available; it does not mean that no label noise exists. Potential unannotated fire or smoke remains a limitation."
+  },
+  "selection_results": {
+    "E3_selected": 1292,
+    "E4_selected": 1292,
+    "E4_smoke": 646,
+    "E4_fire": 646,
+    "E4_fallback_counts": {
+      "primary_class_rank": 538,
+      "fallback_other_class_rank": 0,
+      "fallback_global_hardness": 754,
+      "fallback_seeded_random": 0
+    },
+    "overlap": {
+      "E3_vs_E4": {
+        "intersection": 1292,
+        "jaccard": 1.0
+      },
+      "E3_vs_E2": {
+        "intersection": 325,
+        "jaccard": 0.1438689685701638
+      },
+      "E4_vs_E2": {
+        "intersection": 325,
+        "jaccard": 0.1438689685701638
+      }
+    }
+  },
+  "source_artifacts": {
+    "frozen_pool_sha256": "436d9919cde0d7dd73b3f059f05c79f8445b8cfbccc4aa93d8f2875c5fc80bbe",
+    "mining_scores_sha256": "3def9bde44f271b70ef497ad9029daa558c4215b4095c566322029a26476d8f8",
+    "raw_detections_sha256": "a5cf218ab2c0949816bc4d2112ac213af4e53884b20e627302858c0908eccf01",
+    "mining_model_sha256": "ec7cb3ee60c0d44b019dde8eadb7174d54a98c6742d43f458e5e3e0b022999df"
+  },
+  "output_artifacts": {
+    "E3_manifest": "E3_replay_manifest.csv",
+    "E4_manifest": "E4_replay_manifest.csv",
+    "diagnostics": "selection_diagnostics.json"
+  },
+  "scientific_safeguards": {
+    "test_split_used": false,
+    "validation_used_for_selection": false,
+    "training_performed": false,
+    "inference_performed": false,
+    "historical_artifacts_modified": false
+  }
+}

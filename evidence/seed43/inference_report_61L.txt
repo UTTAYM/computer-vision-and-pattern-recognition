@@ -1,0 +1,176 @@
+===== COPY FROM HERE =====
+Project: /kaggle/working/FireSmoke61_ready
+E1 | 50 epochs | best epoch 50 | last ba236395b870 | best ba236395b870
+E3_R | 50 epochs | best epoch 48 | last a0ccb0d7006c | best 476627c69597
+E4_v2 | 50 epochs | best epoch 48 | last f5ff52f75f3a | best e5112c862c30
+Retained | 50 epochs | best epoch 46 | last 7e18019c548f | best 8f6f10df55d3
+Validation: 3099 images, 3931 boxes, 1375 backgrounds, same inventory as seed 42 | files in checksum list: 15 of 15
+Creating new Ultralytics Settings v0.0.8 file ✅ 
+View Ultralytics Settings with 'yolo settings' or at '/root/.config/Ultralytics/settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings
+Ultralytics 8.4.201 | PyTorch 2.11.0+cu130 | Tesla T4
+done last E1 75176 detections
+done last E3_R 74621 detections
+done last E4_v2 74330 detections
+done last Retained 76567 detections
+
+EPOCH 50 CHECKPOINTS (planned analysis)
+detections: {'E1': 75176, 'E3_R': 74621, 'E4_v2': 74330, 'Retained': 76567}
+ subset     mode      arm  alarms  backgrounds  FAR_pct   tp  boxes  recall_pct     threshold
+    low    fixed       E1      19          581    3.270 1965   2954       66.52          0.25
+    low    fixed     E3_R      18          581    3.098 1979   2954       66.99          0.25
+    low    fixed    E4_v2      23          581    3.959 1970   2954       66.69          0.25
+    low    fixed Retained      25          581    4.303 1979   2954       66.99          0.25
+    low  matched       E1      19          581    3.270 1965   2954       66.52          0.25
+    low  matched     E3_R      17          581    2.926 1965   2954       66.52         0.254
+    low  matched    E4_v2      23          581    3.959 1965   2954       66.52        0.2532
+    low  matched Retained      25          581    4.303 1965   2954       66.52        0.2588
+    low crossfit       E1      19          581    3.270 1965   2954       66.52     0.25/0.25
+    low crossfit     E3_R      17          581    2.926 1964   2954       66.49 0.2524/0.2588
+    low crossfit    E4_v2      23          581    3.959 1967   2954       66.59  0.2478/0.259
+    low crossfit Retained      25          581    4.303 1972   2954       66.76 0.2432/0.2665
+flagged    fixed       E1      15          794    1.889  782    977       80.04          0.25
+flagged    fixed     E3_R      10          794    1.259  788    977       80.66          0.25
+flagged    fixed    E4_v2      11          794    1.385  784    977       80.25          0.25
+flagged    fixed Retained      19          794    2.393  778    977       79.63          0.25
+flagged  matched       E1      15          794    1.889  782    977       80.04          0.25
+flagged  matched     E3_R       9          794    1.134  782    977       80.04        0.2618
+flagged  matched    E4_v2      11          794    1.385  782    977       80.04        0.2548
+flagged  matched Retained      20          794    2.519  782    977       80.04        0.2401
+flagged crossfit       E1      15          794    1.889  782    977       80.04     0.25/0.25
+flagged crossfit     E3_R       8          794    1.008  779    977       79.73 0.2678/0.2615
+flagged crossfit    E4_v2      11          794    1.385  778    977       79.63  0.2466/0.275
+flagged crossfit Retained      19          794    2.393  781    977       79.94 0.2297/0.2534
+   full    fixed       E1      34         1375    2.473 2747   3931       69.88          0.25
+   full    fixed     E3_R      28         1375    2.036 2767   3931       70.39          0.25
+   full    fixed    E4_v2      34         1375    2.473 2754   3931       70.06          0.25
+   full    fixed Retained      44         1375    3.200 2757   3931       70.13          0.25
+   full  matched       E1      34         1375    2.473 2747   3931       69.88          0.25
+   full  matched     E3_R      26         1375    1.891 2747   3931       69.88        0.2553
+   full  matched    E4_v2      34         1375    2.473 2747   3931       69.88        0.2539
+   full  matched Retained      44         1375    3.200 2747   3931       69.88        0.2541
+   full crossfit       E1      34         1375    2.473 2747   3931       69.88     0.25/0.25
+   full crossfit     E3_R      26         1375    1.891 2748   3931       69.91 0.2571/0.2544
+   full crossfit    E4_v2      34         1375    2.473 2753   3931       70.03  0.258/0.2474
+   full crossfit Retained      43         1375    3.127 2746   3931       69.85 0.2534/0.2553
+ subset     mode      arm reference  only_arm  only_ref  exact_p
+    low  matched    E4_v2      E3_R        11         5   0.2101
+    low  matched    E4_v2  Retained        13        15   0.8506
+    low  matched    E4_v2        E1        17        13   0.5847
+    low  matched     E3_R  Retained         6        14   0.1153
+    low  matched     E3_R        E1        10        12   0.8318
+    low  matched Retained        E1        14         8   0.2863
+    low crossfit    E4_v2      E3_R        11         5   0.2101
+    low crossfit    E4_v2  Retained        13        15   0.8506
+    low crossfit    E4_v2        E1        17        13   0.5847
+    low crossfit     E3_R  Retained         6        14   0.1153
+    low crossfit     E3_R        E1        10        12   0.8318
+    low crossfit Retained        E1        14         8   0.2863
+flagged  matched    E4_v2      E3_R         7         5   0.7744
+flagged  matched    E4_v2  Retained         6        15   0.0784
+flagged  matched    E4_v2        E1         6        10   0.4545
+flagged  matched     E3_R  Retained         4        15   0.0192
+flagged  matched     E3_R        E1         6        12   0.2379
+flagged  matched Retained        E1        15        10   0.4244
+flagged crossfit    E4_v2      E3_R         7         4   0.5488
+flagged crossfit    E4_v2  Retained         6        14   0.1153
+flagged crossfit    E4_v2        E1         6        10   0.4545
+flagged crossfit     E3_R  Retained         3        14   0.0127
+flagged crossfit     E3_R        E1         5        12   0.1435
+flagged crossfit Retained        E1        14        10   0.5413
+   full  matched    E4_v2      E3_R        18        10   0.1849
+   full  matched    E4_v2  Retained        19        29   0.1934
+   full  matched    E4_v2        E1        23        23   1.0000
+   full  matched     E3_R  Retained        10        28   0.0051
+   full  matched     E3_R        E1        16        24   0.2682
+   full  matched Retained        E1        28        18   0.1839
+   full crossfit    E4_v2      E3_R        18        10   0.1849
+   full crossfit    E4_v2  Retained        19        28   0.2430
+   full crossfit    E4_v2        E1        23        23   1.0000
+   full crossfit     E3_R  Retained        11        28   0.0095
+   full crossfit     E3_R        E1        16        24   0.2682
+   full crossfit Retained        E1        28        19   0.2430
+done best E1 75176 detections
+done best E3_R 77374 detections
+done best E4_v2 75878 detections
+done best Retained 82296 detections
+
+BEST CHECKPOINTS (same rule as seed 42)
+detections: {'E1': 75176, 'E3_R': 77374, 'E4_v2': 75878, 'Retained': 82296}
+ subset     mode      arm  alarms  backgrounds  FAR_pct   tp  boxes  recall_pct     threshold
+    low    fixed       E1      19          581    3.270 1965   2954       66.52          0.25
+    low    fixed     E3_R      20          581    3.442 1972   2954       66.76          0.25
+    low    fixed    E4_v2      25          581    4.303 1974   2954       66.82          0.25
+    low    fixed Retained      23          581    3.959 1960   2954       66.35          0.25
+    low  matched       E1      19          581    3.270 1965   2954       66.52          0.25
+    low  matched     E3_R      20          581    3.442 1965   2954       66.52        0.2546
+    low  matched    E4_v2      25          581    4.303 1965   2954       66.52        0.2535
+    low  matched Retained      23          581    3.959 1965   2954       66.52        0.2483
+    low crossfit       E1      19          581    3.270 1965   2954       66.52     0.25/0.25
+    low crossfit     E3_R      20          581    3.442 1963   2954       66.45  0.255/0.2541
+    low crossfit    E4_v2      24          581    4.131 1967   2954       66.59 0.2596/0.2461
+    low crossfit Retained      22          581    3.787 1966   2954       66.55 0.2406/0.2547
+flagged    fixed       E1      15          794    1.889  782    977       80.04          0.25
+flagged    fixed     E3_R      10          794    1.259  782    977       80.04          0.25
+flagged    fixed    E4_v2      11          794    1.385  788    977       80.66          0.25
+flagged    fixed Retained      20          794    2.519  761    977       77.89          0.25
+flagged  matched       E1      15          794    1.889  782    977       80.04          0.25
+flagged  matched     E3_R      10          794    1.259  782    977       80.04        0.2502
+flagged  matched    E4_v2      10          794    1.259  782    977       80.04        0.2564
+flagged  matched Retained      27          794    3.401  782    977       80.04        0.2204
+flagged crossfit       E1      15          794    1.889  782    977       80.04     0.25/0.25
+flagged crossfit     E3_R       9          794    1.134  780    977       79.84 0.2718/0.2384
+flagged crossfit    E4_v2      10          794    1.259  778    977       79.63 0.2539/0.2669
+flagged crossfit Retained      25          794    3.149  779    977       79.73  0.215/0.2318
+   full    fixed       E1      34         1375    2.473 2747   3931       69.88          0.25
+   full    fixed     E3_R      30         1375    2.182 2754   3931       70.06          0.25
+   full    fixed    E4_v2      36         1375    2.618 2762   3931       70.26          0.25
+   full    fixed Retained      43         1375    3.127 2721   3931       69.22          0.25
+   full  matched       E1      34         1375    2.473 2747   3931       69.88          0.25
+   full  matched     E3_R      29         1375    2.109 2747   3931       69.88        0.2539
+   full  matched    E4_v2      35         1375    2.545 2747   3931       69.88        0.2545
+   full  matched Retained      45         1375    3.273 2747   3931       69.88        0.2418
+   full crossfit       E1      34         1375    2.473 2747   3931       69.88     0.25/0.25
+   full crossfit     E3_R      30         1375    2.182 2742   3931       69.75 0.2566/0.2515
+   full crossfit    E4_v2      35         1375    2.545 2748   3931       69.91  0.255/0.2537
+   full crossfit Retained      45         1375    3.273 2747   3931       69.88 0.2439/0.2399
+ subset     mode      arm reference  only_arm  only_ref  exact_p
+    low  matched    E4_v2      E3_R        10         5   0.3018
+    low  matched    E4_v2  Retained        12        10   0.8318
+    low  matched    E4_v2        E1        17        11   0.3449
+    low  matched     E3_R  Retained         8        11   0.6476
+    low  matched     E3_R        E1        11        10   1.0000
+    low  matched Retained        E1        12         8   0.5034
+    low crossfit    E4_v2      E3_R         9         5   0.4240
+    low crossfit    E4_v2  Retained        12        10   0.8318
+    low crossfit    E4_v2        E1        16        11   0.4421
+    low crossfit     E3_R  Retained         8        10   0.8145
+    low crossfit     E3_R        E1        11        10   1.0000
+    low crossfit Retained        E1        11         8   0.6476
+flagged  matched    E4_v2      E3_R         7         7   1.0000
+flagged  matched    E4_v2  Retained         4        21   0.0009
+flagged  matched    E4_v2        E1         8        13   0.3833
+flagged  matched     E3_R  Retained         3        20   0.0005
+flagged  matched     E3_R        E1         6        11   0.3323
+flagged  matched Retained        E1        19         7   0.0290
+flagged crossfit    E4_v2      E3_R         6         5   1.0000
+flagged crossfit    E4_v2  Retained         4        19   0.0026
+flagged crossfit    E4_v2        E1         8        13   0.3833
+flagged crossfit     E3_R  Retained         3        19   0.0009
+flagged crossfit     E3_R        E1         4        10   0.1796
+flagged crossfit Retained        E1        17         7   0.0639
+   full  matched    E4_v2      E3_R        17        11   0.3449
+   full  matched    E4_v2  Retained        16        26   0.1641
+   full  matched    E4_v2        E1        25        24   1.0000
+   full  matched     E3_R  Retained        10        26   0.0113
+   full  matched     E3_R        E1        16        21   0.5114
+   full  matched Retained        E1        27        16   0.1263
+   full crossfit    E4_v2      E3_R        17        12   0.4583
+   full crossfit    E4_v2  Retained        16        26   0.1641
+   full crossfit    E4_v2        E1        25        24   1.0000
+   full crossfit     E3_R  Retained        11        26   0.0201
+   full crossfit     E3_R        E1        17        21   0.6271
+   full crossfit Retained        E1        27        16   0.1263
+
+STATUS: COMPLETE | training: no | test images: no
+===== COPY UNTIL HERE =====
